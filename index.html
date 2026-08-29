@@ -1,0 +1,2050 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width,
+      initial-scale=1,
+      maximum-scale=1,
+      user-scalable=no,
+      viewport-fit=cover">
+
+<title>Vora's Baby</title>
+
+<style>
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  font-family:
+    -apple-system,
+    BlinkMacSystemFont,
+    "SF Pro Display",
+    "Segoe UI",
+    sans-serif;
+  background: #fffaf5;
+  color: #302b31;
+}
+
+body {
+  min-height: 100svh;
+  display: flex;
+  justify-content: center;
+  overflow-x: hidden;
+}
+
+button {
+  font: inherit;
+  border: 0;
+  cursor: pointer;
+}
+
+.app {
+  width: 100%;
+  max-width: 560px;
+  min-height: 100svh;
+  padding:
+    max(22px, env(safe-area-inset-top))
+    20px
+    max(26px, env(safe-area-inset-bottom));
+  position: relative;
+  z-index: 2;
+}
+
+.blob {
+  position: fixed;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: .55;
+  z-index: 0;
+}
+
+.b1 {
+  width: 260px;
+  height: 260px;
+  background: #ffe7d5;
+  top: -120px;
+  left: -120px;
+}
+
+.b2 {
+  width: 320px;
+  height: 320px;
+  background: #dcefeb;
+  right: -150px;
+  bottom: -140px;
+}
+
+.screen {
+  display: none;
+  position: relative;
+  min-height: calc(100svh - 48px);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.screen.active {
+  display: flex;
+}
+
+/* =========================
+   START SCREEN
+========================= */
+
+.title {
+  font-size: clamp(44px, 13vw, 66px);
+  line-height: .9;
+  letter-spacing: -3px;
+  margin: 0 0 14px;
+  font-weight: 950;
+}
+
+.subtitle {
+  font-size: 17px;
+  color: #746d72;
+  line-height: 1.5;
+  max-width: 420px;
+}
+
+.primary {
+  width: 100%;
+  max-width: 400px;
+  padding: 18px 24px;
+  border-radius: 999px;
+  color: white;
+  background:
+    linear-gradient(
+      135deg,
+      #78a9a1,
+      #5d8f87
+    );
+  font-size: 18px;
+  font-weight: 900;
+  box-shadow:
+    0 12px 30px
+    rgba(93,143,135,.25);
+}
+
+.primary:active {
+  transform: scale(.97);
+}
+
+.warning {
+  margin-top: 17px;
+  max-width: 410px;
+  padding: 12px 15px;
+  border-radius: 16px;
+  background: #fff5dd;
+  border: 1px solid #efdca7;
+  color: #725d2a;
+  font-size: 13px;
+}
+
+/* =========================
+   BABY
+========================= */
+
+.baby {
+  width: 205px;
+  height: 205px;
+  border-radius: 50%;
+  margin: 22px 0 25px;
+  background:
+    radial-gradient(
+      circle at 30% 22%,
+      rgba(255,255,255,.95) 0 5%,
+      transparent 6%
+    ),
+    linear-gradient(
+      145deg,
+      #fffdf7,
+      #f4dfc9
+    );
+  box-shadow:
+    0 25px 55px rgba(100,80,65,.15),
+    inset 0 -15px 25px rgba(210,165,120,.12);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    transform .5s ease,
+    box-shadow .5s ease;
+}
+
+.face {
+  width: 135px;
+  height: 135px;
+  border-radius: 50%;
+  position: relative;
+  background:
+    linear-gradient(
+      145deg,
+      #ffdcae,
+      #f4c48e
+    );
+  box-shadow:
+    inset 0 -7px 12px
+    rgba(170,100,55,.12);
+}
+
+/* Hair */
+
+.hair {
+  position: absolute;
+  width: 85px;
+  height: 45px;
+  left: 25px;
+  top: -5px;
+  background: #6c4d3a;
+  border-radius: 50% 50% 30% 30%;
+  transform: rotate(-4deg);
+}
+
+/* Ears */
+
+.ear {
+  position: absolute;
+  width: 18px;
+  height: 28px;
+  top: 55px;
+  background: #f2bd87;
+  border-radius: 50%;
+}
+
+.ear.left {
+  left: -10px;
+}
+
+.ear.right {
+  right: -10px;
+}
+
+/* Eyes */
+
+.eye {
+  position: absolute;
+  width: 13px;
+  height: 17px;
+  top: 52px;
+  background: #49352f;
+  border-radius: 50%;
+  transition:
+    height .5s ease,
+    transform .5s ease;
+}
+
+.eye.left {
+  left: 35px;
+}
+
+.eye.right {
+  right: 35px;
+}
+
+/* Eyebrows */
+
+.brow {
+  position: absolute;
+  width: 24px;
+  height: 7px;
+  top: 40px;
+  border-top: 4px solid #7a4f3c;
+  border-radius: 50%;
+  transition:
+    transform .5s ease;
+}
+
+.brow.left {
+  left: 29px;
+  transform: rotate(18deg);
+}
+
+.brow.right {
+  right: 29px;
+  transform: rotate(-18deg);
+}
+
+/* Nose */
+
+.nose {
+  position: absolute;
+  width: 12px;
+  height: 10px;
+  left: 61px;
+  top: 70px;
+  border-bottom: 3px solid #d79461;
+  border-radius: 50%;
+}
+
+/* Mouth */
+
+.mouth {
+  position: absolute;
+  width: 38px;
+  height: 32px;
+  left: 48px;
+  top: 81px;
+  background: #9b4f54;
+  border-radius: 50%;
+  transition:
+    width .5s ease,
+    height .5s ease,
+    left .5s ease,
+    top .5s ease,
+    border-radius .5s ease,
+    background .5s ease;
+}
+
+.tongue {
+  position: absolute;
+  width: 18px;
+  height: 9px;
+  left: 10px;
+  bottom: 3px;
+  background: #f0838b;
+  border-radius: 50%;
+}
+
+/* Tears */
+
+.tear {
+  position: absolute;
+  width: 8px;
+  height: 17px;
+  background: #75bde8;
+  border-radius: 50%;
+  top: 67px;
+  opacity: 1;
+  transition: opacity .5s ease;
+}
+
+.tear.left {
+  left: 37px;
+}
+
+.tear.right {
+  right: 37px;
+}
+
+/* =========================
+   CRYING ANIMATION
+========================= */
+
+.baby.crying {
+  animation:
+    cryShake .3s infinite alternate;
+}
+
+@keyframes cryShake {
+
+  from {
+    transform:
+      rotate(-2deg)
+      translateX(-2px);
+  }
+
+  to {
+    transform:
+      rotate(2deg)
+      translateX(2px);
+  }
+
+}
+
+/* =========================
+   BABY MOODS
+========================= */
+
+.baby[data-mood="sad"] .mouth {
+
+  width: 28px;
+  height: 16px;
+  left: 54px;
+  top: 91px;
+  border-radius: 50% 50% 0 0;
+  background: transparent;
+  border-top: 5px solid #9b4f54;
+}
+
+.baby[data-mood="calming"] .mouth {
+
+  width: 28px;
+  height: 14px;
+  left: 54px;
+  top: 88px;
+  border-radius: 0 0 50% 50%;
+  background: transparent;
+  border-bottom: 5px solid #9b4f54;
+}
+
+.baby[data-mood="happy"] .mouth {
+
+  width: 38px;
+  height: 20px;
+  left: 48px;
+  top: 86px;
+  border-radius: 0 0 50% 50%;
+  background: #9b4f54;
+}
+
+.baby[data-mood="veryhappy"] .mouth {
+
+  width: 42px;
+  height: 23px;
+  left: 46px;
+  top: 83px;
+  border-radius: 0 0 50% 50%;
+  background: #9b4f54;
+}
+
+.baby[data-mood="sad"] .tear.right,
+.baby[data-mood="calming"] .tear.right,
+.baby[data-mood="happy"] .tear,
+.baby[data-mood="veryhappy"] .tear {
+  opacity: 0;
+}
+
+.baby[data-mood="happy"] .eye,
+.baby[data-mood="veryhappy"] .eye {
+  height: 10px;
+  border-radius: 50% 50% 0 0;
+}
+
+.baby[data-mood="happy"] .brow,
+.baby[data-mood="veryhappy"] .brow {
+  transform: rotate(0deg);
+}
+
+.baby.happy {
+  animation:
+    happyBounce 1s infinite alternate;
+}
+
+@keyframes happyBounce {
+
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(-7px);
+  }
+
+}
+
+/* =========================
+   GAME SCREEN
+========================= */
+
+.challenge {
+  justify-content: flex-start;
+  padding-top: 12px;
+}
+
+.topbar {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 19px;
+  font-weight: 950;
+}
+
+.reset {
+  background: none;
+  color: #999;
+  font-weight: 700;
+  padding: 9px;
+}
+
+.challenge .baby {
+  width: 155px;
+  height: 155px;
+  margin: 12px 0;
+}
+
+.challenge .face {
+  transform: scale(.8);
+}
+
+.cryText {
+  font-size: 25px;
+  font-weight: 950;
+  margin-bottom: 18px;
+  min-height: 30px;
+}
+
+/* =========================
+   PROGRESS CARDS
+========================= */
+
+.cards {
+  width: 100%;
+  display: grid;
+  gap: 14px;
+}
+
+.card {
+  background:
+    rgba(255,255,255,.9);
+  border: 1px solid white;
+  border-radius: 22px;
+  padding: 17px;
+  text-align: left;
+  box-shadow:
+    0 10px 30px
+    rgba(89,77,85,.07);
+  backdrop-filter: blur(10px);
+}
+
+.cardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.cardTitle {
+  font-size: 16px;
+  font-weight: 900;
+}
+
+.cardTime {
+  font-weight: 900;
+  color: #628e87;
+  font-variant-numeric: tabular-nums;
+}
+
+.track {
+  height: 12px;
+  border-radius: 20px;
+  background: #eee9e7;
+  overflow: hidden;
+}
+
+.progress {
+  height: 100%;
+  width: 0;
+  border-radius: inherit;
+  transition: width .15s linear;
+}
+
+.motion {
+  background:
+    linear-gradient(
+      90deg,
+      #91a8df,
+      #6886cf
+    );
+}
+
+.voice {
+  background:
+    linear-gradient(
+      90deg,
+      #e6a1b7,
+      #cf7597
+    );
+}
+
+.status {
+  font-size: 12px;
+  color: #888;
+  margin-top: 9px;
+}
+
+.status strong {
+  color: #555;
+}
+
+/* =========================
+   MICROPHONE
+========================= */
+
+.mic {
+  width: 100%;
+  margin-top: 14px;
+  padding: 13px;
+  border-radius: 14px;
+  background: #f8ecef;
+  color: #b35f7d;
+  font-weight: 900;
+}
+
+.mic.active {
+  background: #b35f7d;
+  color: white;
+  animation: pulse 1.4s infinite;
+}
+
+@keyframes pulse {
+
+  50% {
+    box-shadow:
+      0 0 0 7px
+      rgba(181,95,125,.12);
+  }
+
+}
+
+/* =========================
+   FINISHED BABY
+========================= */
+
+.finished {
+  background:
+    linear-gradient(
+      145deg,
+      #fffdf7,
+      #f1e8df
+    );
+
+  box-shadow:
+    0 30px 70px
+    rgba(95,75,60,.18);
+
+  animation:
+    calmBounce 2s infinite alternate;
+}
+
+@keyframes calmBounce {
+
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(-5px);
+  }
+
+}
+
+.doneMessage {
+  font-size: 25px;
+  font-weight: 950;
+  color: #628e87;
+  margin-top: 14px;
+}
+
+/* =========================
+   CONFETTI
+========================= */
+
+.confetti {
+  position: fixed;
+  top: -20px;
+  pointer-events: none;
+  z-index: 9999;
+  animation:
+    confettiFall linear forwards;
+}
+
+@keyframes confettiFall {
+
+  0% {
+    transform:
+      translateY(-20px)
+      rotate(0deg);
+    opacity: 1;
+  }
+
+  100% {
+    transform:
+      translateY(110vh)
+      rotate(720deg);
+    opacity: 0;
+  }
+
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-height: 720px) {
+
+  .challenge .baby {
+    width: 125px;
+    height: 125px;
+    margin: 4px 0;
+  }
+
+  .challenge .face {
+    transform: scale(.65);
+  }
+
+  .cryText {
+    margin-bottom: 8px;
+  }
+
+  .card {
+    padding: 13px;
+  }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="blob b1"></div>
+<div class="blob b2"></div>
+
+<main class="app">
+
+<!-- =========================
+     START SCREEN
+========================= -->
+
+<section
+  id="intro"
+  class="screen active">
+
+  <h1 class="title">
+    Vora's Baby
+  </h1>
+
+  <p class="subtitle">
+    Oh no… the baby is crying! 😭
+    <br><br>
+    Can you calm the baby down?
+  </p>
+
+  <div
+    class="baby crying"
+    id="introBaby"
+    data-mood="crying">
+
+    <div class="face">
+
+      <div class="hair"></div>
+
+      <div class="ear left"></div>
+      <div class="ear right"></div>
+
+      <div class="brow left"></div>
+      <div class="brow right"></div>
+
+      <div class="eye left"></div>
+      <div class="eye right"></div>
+
+      <div class="nose"></div>
+
+      <div class="mouth">
+        <div class="tongue"></div>
+      </div>
+
+      <div class="tear left"></div>
+      <div class="tear right"></div>
+
+    </div>
+  </div>
+
+  <p class="subtitle">
+    Gently bounce the phone for
+    <strong>20 seconds</strong>
+    and hum or sing for
+    <strong>20 seconds</strong>.
+  </p>
+
+  <button
+    class="primary"
+    id="start">
+    👶 START
+  </button>
+
+  <div class="warning">
+    📱 Gently bounce the phone.
+    Don't shake it violently.
+    Hold it securely.
+  </div>
+
+</section>
+
+
+<!-- =========================
+     GAME SCREEN
+========================= -->
+
+<section
+  id="game"
+  class="screen challenge">
+
+  <div class="topbar">
+
+    <div class="logo">
+      Vora's Baby 👶
+    </div>
+
+    <button
+      class="reset"
+      id="reset">
+      Restart
+    </button>
+
+  </div>
+
+
+  <div
+    class="baby crying"
+    id="gameBaby"
+    data-mood="crying">
+
+    <div class="face">
+
+      <div class="hair"></div>
+
+      <div class="ear left"></div>
+      <div class="ear right"></div>
+
+      <div class="brow left"></div>
+      <div class="brow right"></div>
+
+      <div class="eye left"></div>
+      <div class="eye right"></div>
+
+      <div class="nose"></div>
+
+      <div class="mouth">
+        <div class="tongue"></div>
+      </div>
+
+      <div class="tear left"></div>
+      <div class="tear right"></div>
+
+    </div>
+  </div>
+
+
+  <div
+    class="cryText"
+    id="cry">
+    WAAAAAH! 😭
+  </div>
+
+
+  <div class="cards">
+
+    <!-- PHONE -->
+
+    <div class="card">
+
+      <div class="cardHeader">
+
+        <div class="cardTitle">
+          📱 Bounce the phone
+        </div>
+
+        <div
+          class="cardTime"
+          id="mt">
+          0:00 / 0:20
+        </div>
+
+      </div>
+
+      <div class="track">
+
+        <div
+          class="progress motion"
+          id="mp">
+        </div>
+
+      </div>
+
+      <div
+        class="status"
+        id="ms">
+
+        <strong>
+          Waiting...
+        </strong>
+
+        Gently bounce the phone.
+
+      </div>
+
+    </div>
+
+
+    <!-- SINGING -->
+
+    <div class="card">
+
+      <div class="cardHeader">
+
+        <div class="cardTitle">
+          🎤 Hum or sing
+        </div>
+
+        <div
+          class="cardTime"
+          id="vt">
+          0:00 / 0:20
+        </div>
+
+      </div>
+
+      <div class="track">
+
+        <div
+          class="progress voice"
+          id="vp">
+        </div>
+
+      </div>
+
+      <button
+        class="mic"
+        id="mic">
+        🎤 TAP TO START SINGING
+      </button>
+
+      <div
+        class="status"
+        id="vs">
+
+        <strong>
+          Waiting...
+        </strong>
+
+        Your voice will calm the baby.
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <div
+    class="doneMessage"
+    id="doneMessage">
+  </div>
+
+</section>
+
+</main>
+
+
+<!--
+IMPORTANT:
+
+Put your baby crying audio file in the
+same folder as index.html.
+
+Name it:
+
+baby-cry.mp3
+
+The game will play this sound when the
+game starts and stop it when both
+challenges are complete.
+-->
+
+<audio
+  id="cryAudio"
+  src="baby-cry.mp3"
+  loop
+  preload="auto">
+</audio>
+
+
+<script>
+
+/* ========================================================
+   SETTINGS
+======================================================== */
+
+const MOTION_REQUIRED = 20;
+
+const VOICE_REQUIRED = 20;
+
+const AUDIO_FILE = "baby-cry.mp3";
+
+
+/* ========================================================
+   VARIABLES
+======================================================== */
+
+let running = false;
+
+let motion = 0;
+
+let voice = 0;
+
+let motionScore = 0;
+
+let lastMotion = 0;
+
+let lastVoice = 0;
+
+let stream = null;
+
+let audioContext = null;
+
+let analyser = null;
+
+let microphoneData = null;
+
+let animationFrame = null;
+
+
+/* ========================================================
+   SHORTCUT
+======================================================== */
+
+const $ = id =>
+  document.getElementById(id);
+
+
+/* ========================================================
+   SCREEN
+======================================================== */
+
+function showScreen(id) {
+
+  document
+    .querySelectorAll(".screen")
+    .forEach(screen => {
+
+      screen.classList.remove("active");
+
+    });
+
+  $(id).classList.add("active");
+}
+
+
+/* ========================================================
+   TIME
+======================================================== */
+
+function formatTime(seconds) {
+
+  seconds = Math.floor(seconds);
+
+  return (
+    "0:" +
+    String(seconds).padStart(2, "0")
+  );
+}
+
+
+/* ========================================================
+   BABY CRY
+======================================================== */
+
+function startBabyCry() {
+
+  const audio = $("cryAudio");
+
+  audio.src = AUDIO_FILE;
+
+  audio.currentTime = 0;
+
+  audio.volume = 0.85;
+
+  audio.play()
+    .catch(error => {
+
+      console.log(
+        "Audio waiting for permission:",
+        error
+      );
+
+    });
+}
+
+
+/* ========================================================
+   STOP CRYING
+======================================================== */
+
+function stopBabyCry() {
+
+  const audio = $("cryAudio");
+
+  /*
+    Immediately stop playback.
+    This guarantees the crying cannot
+    continue after the challenge ends.
+  */
+
+  audio.pause();
+
+  audio.currentTime = 0;
+
+  audio.volume = 0;
+}
+
+
+/* ========================================================
+   MOTION PERMISSION
+======================================================== */
+
+async function requestMotionPermission() {
+
+  if (
+    typeof DeviceMotionEvent !==
+    "undefined" &&
+
+    typeof DeviceMotionEvent
+      .requestPermission ===
+    "function"
+  ) {
+
+    try {
+
+      const permission =
+        await DeviceMotionEvent
+          .requestPermission();
+
+      if (
+        permission !==
+        "granted"
+      ) {
+
+        $("ms").innerHTML =
+          "<strong>Motion permission needed.</strong> " +
+          "Please allow motion access.";
+
+        return;
+
+      }
+
+    } catch(error) {
+
+      $("ms").innerHTML =
+        "<strong>Motion unavailable.</strong>";
+
+      return;
+
+    }
+  }
+
+  window.addEventListener(
+    "devicemotion",
+    handleMotion,
+    true
+  );
+
+  $("ms").innerHTML =
+    "<strong>Ready!</strong> " +
+    "Gently bounce the phone.";
+}
+
+
+/* ========================================================
+   MOTION DETECTION
+======================================================== */
+
+function handleMotion(event) {
+
+  if (
+    !running ||
+    motion >= MOTION_REQUIRED
+  ) {
+    return;
+  }
+
+  const acceleration =
+    event.accelerationIncludingGravity;
+
+  if (!acceleration)
+    return;
+
+  const x =
+    acceleration.x || 0;
+
+  const y =
+    acceleration.y || 0;
+
+  const z =
+    acceleration.z || 0;
+
+  const magnitude =
+    Math.sqrt(
+      x*x +
+      y*y +
+      z*z
+    );
+
+  const movement =
+    Math.abs(
+      magnitude - 9.8
+    );
+
+  if (movement > .75) {
+
+    motionScore += movement;
+
+  } else {
+
+    motionScore *= .96;
+
+  }
+
+  const now =
+    performance.now();
+
+  if (motionScore > 1.8) {
+
+    if (!lastMotion)
+      lastMotion = now;
+
+    const elapsed =
+      (now - lastMotion) / 1000;
+
+    if (elapsed >= .35) {
+
+      motion +=
+        Math.min(
+          elapsed,
+          1
+        );
+
+      motion =
+        Math.min(
+          motion,
+          MOTION_REQUIRED
+        );
+
+      lastMotion = now;
+
+      motionScore = 0;
+
+      updateGame();
+    }
+
+  } else {
+
+    lastMotion = 0;
+
+  }
+}
+
+
+/* ========================================================
+   MICROPHONE
+======================================================== */
+
+async function startMicrophone() {
+
+  if (stream)
+    return;
+
+  try {
+
+    stream =
+      await navigator
+        .mediaDevices
+        .getUserMedia({
+
+          audio: {
+            echoCancellation: true,
+            noiseSuppression: true,
+            autoGainControl: true
+          }
+
+        });
+
+
+    audioContext =
+      new (
+        window.AudioContext ||
+        window.webkitAudioContext
+      )();
+
+
+    const source =
+      audioContext
+        .createMediaStreamSource(
+          stream
+        );
+
+
+    analyser =
+      audioContext
+        .createAnalyser();
+
+
+    analyser.fftSize = 512;
+
+    analyser.smoothingTimeConstant = .75;
+
+
+    source.connect(analyser);
+
+
+    microphoneData =
+      new Uint8Array(
+        analyser.fftSize
+      );
+
+
+    $("mic")
+      .classList
+      .add("active");
+
+
+    $("mic").textContent =
+      "🎤 LISTENING — HUM OR SING!";
+
+
+    $("vs").innerHTML =
+      "<strong>Listening!</strong> " +
+      "Keep humming or singing.";
+
+
+    detectVoice();
+
+
+  } catch(error) {
+
+    console.log(
+      "Microphone error:",
+      error
+    );
+
+    $("vs").innerHTML =
+      "<strong>Microphone permission needed.</strong> " +
+      "Please allow microphone access.";
+
+  }
+}
+
+
+/* ========================================================
+   VOICE DETECTION
+======================================================== */
+
+function detectVoice() {
+
+  if (
+    !analyser ||
+    !running
+  ) {
+    return;
+  }
+
+  analyser
+    .getByteTimeDomainData(
+      microphoneData
+    );
+
+
+  let sum = 0;
+
+
+  for (
+    let i = 0;
+    i < microphoneData.length;
+    i++
+  ) {
+
+    const value =
+      (
+        microphoneData[i] -
+        128
+      ) / 128;
+
+    sum += value * value;
+  }
+
+
+  const rms =
+    Math.sqrt(
+      sum /
+      microphoneData.length
+    );
+
+
+  const now =
+    performance.now();
+
+
+  /*
+    Voice threshold.
+
+    Humming, singing, talking and
+    gentle vocal sounds should activate it.
+  */
+
+  if (rms > .025) {
+
+    if (!lastVoice)
+      lastVoice = now;
+
+    const elapsed =
+      (now - lastVoice) / 1000;
+
+    if (elapsed >= .2) {
+
+      voice +=
+        Math.min(
+          elapsed,
+          .5
+        );
+
+      voice =
+        Math.min(
+          voice,
+          VOICE_REQUIRED
+        );
+
+      lastVoice = now;
+
+      updateGame();
+    }
+
+  } else {
+
+    lastVoice = 0;
+
+  }
+
+
+  animationFrame =
+    requestAnimationFrame(
+      detectVoice
+    );
+}
+
+
+/* ========================================================
+   BABY MOOD
+======================================================== */
+
+function updateBabyMood() {
+
+  const motionProgress =
+    motion /
+    MOTION_REQUIRED;
+
+  const voiceProgress =
+    voice /
+    VOICE_REQUIRED;
+
+  const total =
+    (
+      motionProgress +
+      voiceProgress
+    ) / 2;
+
+
+  const baby =
+    $("gameBaby");
+
+
+  if (total < .20) {
+
+    baby.dataset.mood =
+      "crying";
+
+    $("cry").textContent =
+      "WAAAAAH! 😭";
+
+
+  } else if (total < .40) {
+
+    baby.dataset.mood =
+      "sad";
+
+    $("cry").textContent =
+      "Still crying… 😢";
+
+
+  } else if (total < .60) {
+
+    baby.dataset.mood =
+      "calming";
+
+    $("cry").textContent =
+      "You're calming the baby… 🥺";
+
+
+  } else if (total < .80) {
+
+    baby.dataset.mood =
+      "happy";
+
+    $("cry").textContent =
+      "Baby is feeling better! 🙂";
+
+
+  } else {
+
+    baby.dataset.mood =
+      "veryhappy";
+
+    $("cry").textContent =
+      "Almost there! 🥰";
+
+  }
+}
+
+
+/* ========================================================
+   UPDATE GAME
+======================================================== */
+
+function updateGame() {
+
+  $("mp").style.width =
+    (
+      motion /
+      MOTION_REQUIRED *
+      100
+    ) + "%";
+
+
+  $("vp").style.width =
+    (
+      voice /
+      VOICE_REQUIRED *
+      100
+    ) + "%";
+
+
+  $("mt").textContent =
+    formatTime(motion) +
+    " / 0:20";
+
+
+  $("vt").textContent =
+    formatTime(voice) +
+    " / 0:20";
+
+
+  if (
+    motion >=
+    MOTION_REQUIRED
+  ) {
+
+    $("ms").innerHTML =
+      "✅ <strong>" +
+      "Phone challenge complete!" +
+      "</strong>";
+
+  }
+
+
+  if (
+    voice >=
+    VOICE_REQUIRED
+  ) {
+
+    $("vs").innerHTML =
+      "✅ <strong>" +
+      "Singing challenge complete!" +
+      "</strong>";
+
+  }
+
+
+  updateBabyMood();
+
+
+  /*
+    Both must be completed.
+  */
+
+  if (
+    motion >= MOTION_REQUIRED &&
+    voice >= VOICE_REQUIRED
+  ) {
+
+    finishGame();
+
+  }
+}
+
+
+/* ========================================================
+   CONFETTI
+======================================================== */
+
+function launchConfetti() {
+
+  const colors = [
+    "#79A9E8",
+    "#F29AB2",
+    "#9FC7F5",
+    "#F7B5C7",
+    "#5D8FCE",
+    "#E77E9B",
+    "#A9D4FF",
+    "#FFB9CE"
+  ];
+
+
+  for (
+    let i = 0;
+    i < 180;
+    i++
+  ) {
+
+    const piece =
+      document.createElement(
+        "div"
+      );
+
+
+    piece.className =
+      "confetti";
+
+
+    piece.style.left =
+      (
+        Math.random() * 100
+      ) + "vw";
+
+
+    piece.style.width =
+      (
+        Math.random() * 8 + 5
+      ) + "px";
+
+
+    piece.style.height =
+      (
+        Math.random() * 12 + 7
+      ) + "px";
+
+
+    piece.style.background =
+      colors[
+        Math.floor(
+          Math.random() *
+          colors.length
+        )
+      ];
+
+
+    piece.style.borderRadius =
+      Math.random() > .5
+        ? "3px"
+        : "50%";
+
+
+    piece.style.animationDuration =
+      (
+        Math.random() * 2.5 +
+        2.5
+      ) + "s";
+
+
+    piece.style.animationDelay =
+      (
+        Math.random() * .7
+      ) + "s";
+
+
+    document.body
+      .appendChild(piece);
+
+
+    setTimeout(() => {
+
+      piece.remove();
+
+    }, 6000);
+
+  }
+}
+
+
+/* ========================================================
+   FINISH GAME
+======================================================== */
+
+function finishGame() {
+
+  if (!running)
+    return;
+
+
+  /*
+    FIRST:
+    Stop the game so no more motion
+    or voice can be counted.
+  */
+
+  running = false;
+
+
+  /*
+    STOP BABY CRYING
+  */
+
+  const audio =
+    $("cryAudio");
+
+
+  audio.pause();
+
+  audio.currentTime = 0;
+
+  audio.volume = 0;
+
+
+  /*
+    STOP MICROPHONE
+  */
+
+  if (stream) {
+
+    stream
+      .getTracks()
+      .forEach(track => {
+
+        track.stop();
+
+      });
+
+    stream = null;
+  }
+
+
+  if (animationFrame) {
+
+    cancelAnimationFrame(
+      animationFrame
+    );
+
+    animationFrame = null;
+  }
+
+
+  /*
+    REMOVE MOTION LISTENER
+  */
+
+  window.removeEventListener(
+    "devicemotion",
+    handleMotion,
+    true
+  );
+
+
+  /*
+    MAKE BABY HAPPY
+  */
+
+  const baby =
+    $("gameBaby");
+
+
+  baby.classList
+    .remove("crying");
+
+
+  baby.classList
+    .add("happy");
+
+
+  baby.classList
+    .add("finished");
+
+
+  baby.dataset.mood =
+    "veryhappy";
+
+
+  /*
+    HAPPY MESSAGE
+  */
+
+  $("cry").textContent =
+    "Baby is happy! 🥰";
+
+
+  $("doneMessage").textContent =
+    "You did it! Baby is calm! 💕";
+
+
+  $("ms").innerHTML =
+    "💙 <strong>20 seconds complete!</strong>";
+
+
+  $("vs").innerHTML =
+    "💗 <strong>20 seconds complete!</strong>";
+
+
+  $("mic")
+    .classList
+    .remove("active");
+
+
+  $("mic").textContent =
+    "🎤 SINGING COMPLETE";
+
+
+  /*
+    BLUE + PINK CONFETTI
+  */
+
+  setTimeout(() => {
+
+    launchConfetti();
+
+  }, 250);
+
+
+  /*
+    Remove special finish animation
+    after a short time.
+  */
+
+  setTimeout(() => {
+
+    baby.classList
+      .remove("finished");
+
+  }, 1000);
+
+}
+
+
+/* ========================================================
+   START GAME
+======================================================== */
+
+async function startGame() {
+
+  motion = 0;
+
+  voice = 0;
+
+  motionScore = 0;
+
+  lastMotion = 0;
+
+  lastVoice = 0;
+
+  running = true;
+
+
+  $("mp").style.width =
+    "0%";
+
+  $("vp").style.width =
+    "0%";
+
+
+  $("mt").textContent =
+    "0:00 / 0:20";
+
+  $("vt").textContent =
+    "0:00 / 0:20";
+
+
+  $("cry").textContent =
+    "WAAAAAH! 😭";
+
+
+  $("doneMessage").textContent =
+    "";
+
+
+  const baby =
+    $("gameBaby");
+
+
+  baby.classList
+    .remove("happy");
+
+
+  baby.classList
+    .remove("finished");
+
+
+  baby.classList
+    .add("crying");
+
+
+  baby.dataset.mood =
+    "crying";
+
+
+  $("mic")
+    .classList
+    .remove("active");
+
+
+  $("mic").textContent =
+    "🎤 TAP TO START SINGING";
+
+
+  $("ms").innerHTML =
+    "<strong>Starting...</strong>";
+
+
+  $("vs").innerHTML =
+    "<strong>Waiting...</strong> " +
+    "Tap the button and sing.";
+
+
+  showScreen("game");
+
+
+  /*
+    Start crying.
+  */
+
+  startBabyCry();
+
+
+  /*
+    Request motion permission.
+  */
+
+  await requestMotionPermission();
+
+}
+
+
+/* ========================================================
+   RESET
+======================================================== */
+
+function resetGame() {
+
+  running = false;
+
+
+  /*
+    Stop crying completely.
+  */
+
+  const audio =
+    $("cryAudio");
+
+
+  audio.pause();
+
+  audio.currentTime = 0;
+
+  audio.volume = 0;
+
+
+  /*
+    Stop microphone.
+  */
+
+  if (stream) {
+
+    stream
+      .getTracks()
+      .forEach(track =>
+        track.stop()
+      );
+
+    stream = null;
+  }
+
+
+  if (animationFrame) {
+
+    cancelAnimationFrame(
+      animationFrame
+    );
+
+    animationFrame = null;
+  }
+
+
+  window.removeEventListener(
+    "devicemotion",
+    handleMotion,
+    true
+  );
+
+
+  motion = 0;
+
+  voice = 0;
+
+  motionScore = 0;
+
+  lastMotion = 0;
+
+  lastVoice = 0;
+
+
+  const baby =
+    $("gameBaby");
+
+
+  baby.classList
+    .remove("happy");
+
+
+  baby.classList
+    .remove("finished");
+
+
+  baby.classList
+    .add("crying");
+
+
+  baby.dataset.mood =
+    "crying";
+
+
+  $("cry").textContent =
+    "WAAAAAH! 😭";
+
+
+  $("doneMessage").textContent =
+    "";
+
+
+  showScreen("intro");
+
+}
+
+
+/* ========================================================
+   BUTTONS
+======================================================== */
+
+$("start")
+  .addEventListener(
+    "click",
+    startGame
+  );
+
+
+$("mic")
+  .addEventListener(
+    "click",
+    startMicrophone
+  );
+
+
+$("reset")
+  .addEventListener(
+    "click",
+    resetGame
+  );
+
+</script>
+
+</body>
+</html>
